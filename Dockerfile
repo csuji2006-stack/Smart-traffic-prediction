@@ -5,9 +5,9 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY flask_app.py .
-COPY models/ ./models/
+COPY app.py .
+COPY data/ ./data/
 
-EXPOSE 5000
+EXPOSE 8501
 
-CMD ["python", "flask_app.py"]
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
